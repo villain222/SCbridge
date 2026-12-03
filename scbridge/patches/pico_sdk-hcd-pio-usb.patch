@@ -1,0 +1,60 @@
+diff --git a/src/portable/raspberrypi/pio_usb/hcd_pio_usb.c b/src/portable/raspberrypi/pio_usb/hcd_pio_usb.c
+index f4de3c5..f2d34d0 100644
+--- a/src/portable/raspberrypi/pio_usb/hcd_pio_usb.c
++++ b/src/portable/raspberrypi/pio_usb/hcd_pio_usb.c
+@@ -40,6 +40,12 @@
+ #include "host/hcd.h"
+ #include "host/usbh.h"
+ 
++// Diagnostic counters (see bridge.c 'S'): how many attach/detach interrupts the
++// PIO host has produced. Tells "never saw a device" apart from "saw it but
++// enumeration failed".
++volatile uint32_t hcd_pio_attach_n;
++volatile uint32_t hcd_pio_detach_n;
++
+ #define RHPORT_OFFSET     1
+ #define RHPORT_PIO(_x)    ((_x)-RHPORT_OFFSET)
+ 
+@@ -97,7 +103,11 @@ void hcd_device_close(uint8_t rhport, uint8_t dev_addr) {
+ 
+ uint32_t hcd_frame_number(uint8_t rhport) {
+   (void) rhport;
+-  return pio_usb_host_get_frame_number();
++  // Waveshare RP2350-USB-A (driver 0.5.3) does not provide
++  // pio_usb_host_get_frame_number(); vendor-documented workaround:
++  // comment out the call (see Waveshare wiki RP2350-USB-A).
++  // return pio_usb_host_get_frame_number();
++  return 0;
+ }
+ 
+ void hcd_int_enable(uint8_t rhport) {
+@@ -128,7 +138,15 @@ bool hcd_edpt_xfer(uint8_t rhport, uint8_t dev_addr, uint8_t ep_addr, uint8_t *b
+ 
+ bool hcd_edpt_abort_xfer(uint8_t rhport, uint8_t dev_addr, uint8_t ep_addr) {
+   uint8_t const pio_rhport = RHPORT_PIO(rhport);
+-  return pio_usb_host_endpoint_abort_transfer(pio_rhport, dev_addr, ep_addr);
++  (void) pio_rhport;
++  // Waveshare RP2350-USB-A (driver 0.5.3) does not provide
++  // pio_usb_host_endpoint_abort_transfer(); vendor-documented workaround:
++  // comment out the call (see Waveshare wiki RP2350-USB-A). Abort is not
++  // supported by the driver; the pending transfer simply completes normally.
++  (void) dev_addr;
++  (void) ep_addr;
++  // return pio_usb_host_endpoint_abort_transfer(pio_rhport, dev_addr, ep_addr);
++  return true;
+ }
+ 
+ bool hcd_setup_send(uint8_t rhport, uint8_t dev_addr, uint8_t const setup_packet[8]) {
+@@ -195,10 +213,12 @@ void __no_inline_not_in_flash_func(pio_usb_host_irq_handler)(uint8_t root_id) {
+   }
+ 
+   if ( ints & PIO_USB_INTS_CONNECT_BITS ) {
++    hcd_pio_attach_n++;
+     hcd_event_device_attach(tu_rhport, true);
+   }
+ 
+   if ( ints & PIO_USB_INTS_DISCONNECT_BITS ) {
++    hcd_pio_detach_n++;
+     hcd_event_device_remove(tu_rhport, true);
+   }
+ 

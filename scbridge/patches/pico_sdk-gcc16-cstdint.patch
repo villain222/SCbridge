@@ -1,0 +1,24 @@
+diff --git a/tools/pioasm/output_format.h b/tools/pioasm/output_format.h
+index 405a5ae..ee1563d 100644
+--- a/tools/pioasm/output_format.h
++++ b/tools/pioasm/output_format.h
+@@ -11,6 +11,7 @@
+ #include <map>
+ #include <string>
+ #include <memory>
++#include <cstdint> // GCC 16 libstdc++ no longer provides uint8_t transitively
+ 
+ #include "pio_enums.h"
+ 
+diff --git a/tools/pioasm/pio_types.h b/tools/pioasm/pio_types.h
+index 9f9fb0e..694fdbc 100644
+--- a/tools/pioasm/pio_types.h
++++ b/tools/pioasm/pio_types.h
+@@ -13,6 +13,7 @@
+ #include <utility>
+ #include <vector>
+ #include <memory>
++#include <cstdint> // GCC 16 libstdc++ no longer provides uint8_t transitively
+ 
+ #include "location.h"
+ #include "pio_enums.h"

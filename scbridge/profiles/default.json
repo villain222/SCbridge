@@ -1,0 +1,73 @@
+{
+  "name": "Default",
+  "pad_mode": "mouse",
+  "gyro": {
+    "yaw_gain": 160,
+    "pitch_gain": 140,
+    "deadzone_dps": 2.5,
+    "mode": "press",
+    "gate": {
+      "threshold": 1500,
+      "buttons": [
+        "LT",
+        "RT"
+      ]
+    },
+    "smoothing": 4,
+    "invert_yaw": false,
+    "invert_pitch": false
+  },
+  "touchpad": {
+    "mode": "mouse",
+    "gain": 0.25,
+    "max_step": 0.08,
+    "smoothing": 1,
+    "speed_gate_lo": 0.6,
+    "speed_gate_hi": 1.0
+  },
+  "left_touchpad": {
+    "mode": "abs",
+    "gain": 0.25,
+    "max_step": 0.08,
+    "smoothing": 1,
+    "speed_gate_lo": 0.6,
+    "speed_gate_hi": 1.0
+  },
+  "triggers": {
+    "left_rest": 0,
+    "right_rest": 86,
+    "left_button": "none",
+    "right_button": "none",
+    "button_threshold": 30.0,
+    "left_max": 100,
+    "right_max": 100,
+    "full_press_latch": true,
+    "full_press_clamp": true
+  },
+  "sticks": {
+    "invert_y": false,
+    "left_deadzone": 0,
+    "right_deadzone": 0
+  },
+  "buttons": {
+    "A": "a",
+    "B": "b",
+    "X": "x",
+    "Y": "y",
+    "R3": "rs",
+    "View": "start",
+    "R4": "b",
+    "R5": "b",
+    "RB": "rb",
+    "DpadDown": "dpad_down",
+    "DpadRight": "dpad_right",
+    "DpadLeft": "dpad_left",
+    "DpadUp": "dpad_up",
+    "Menu": "back",
+    "L3": "ls",
+    "Steam": "guide",
+    "L4": "a",
+    "L5": "a",
+    "LB": "lb"
+  }
+}
